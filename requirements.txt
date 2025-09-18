@@ -1,0 +1,14 @@
+﻿fastapi~=0.116.2
+uvicorn[standard]
+sqlmodel
+httpx
+python-dotenv
+pytest
+
+SQLAlchemy~=2.0.43
+requests~=2.32.5
+pydantic~=2.11.9
+pip~=25.2
+setuptools~=65.5.0
+packaging~=25.0
+typing_extensions~=4.15.0

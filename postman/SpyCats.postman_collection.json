@@ -1,0 +1,131 @@
+{
+  "info": {
+    "name": "Spy Cats API",
+    "_postman_id": "b6c1f2d3-91a2-4f8a-9f2b-xyz123456789",
+    "description": "Postman collection for Spy Cats Backend API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Cats",
+      "item": [
+        {
+          "name": "Create Cat",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Whiskers\",\n  \"years_experience\": 5,\n  \"breed\": \"Siamese\",\n  \"salary\": 2500\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/v1/cats",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "v1", "cats"]
+            }
+          }
+        },
+        {
+          "name": "List Cats",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8000/api/v1/cats"
+          }
+        },
+        {
+          "name": "Get Cat",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8000/api/v1/cats/1"
+          }
+        },
+        {
+          "name": "Update Cat Salary",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"salary\": 3000\n}"
+            },
+            "url": "http://localhost:8000/api/v1/cats/1"
+          }
+        },
+        {
+          "name": "Delete Cat",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8000/api/v1/cats/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missions",
+      "item": [
+        {
+          "name": "Create Mission",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cat_id\": null,\n  \"targets\": [\n    { \"name\": \"Target A\", \"country\": \"Germany\", \"notes\": \"Initial surveillance\" },\n    { \"name\": \"Target B\", \"country\": \"Canada\" }\n  ]\n}"
+            },
+            "url": "http://localhost:8000/api/v1/missions"
+          }
+        },
+        {
+          "name": "List Missions",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8000/api/v1/missions"
+          }
+        },
+        {
+          "name": "Get Mission",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8000/api/v1/missions/1"
+          }
+        },
+        {
+          "name": "Delete Mission",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8000/api/v1/missions/1"
+          }
+        },
+        {
+          "name": "Update Target Notes & Complete",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"Observation completed\",\n  \"completed\": true\n}"
+            },
+            "url": "http://localhost:8000/api/v1/missions/targets/1"
+          }
+        },
+        {
+          "name": "Assign Cat to Mission",
+          "request": {
+            "method": "PATCH",
+            "url": "http://localhost:8000/api/v1/missions/assign/1/1"
+          }
+        }
+      ]
+    }
+  ]
+}
